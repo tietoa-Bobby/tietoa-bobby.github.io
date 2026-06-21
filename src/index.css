@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    /* Smooth in-page navigation to #projects, etc. */
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-sumi-900 text-washi font-sans antialiased;
+    /* The ink layer is fixed behind everything; the body just scrolls over it. */
+    min-height: 100vh;
+  }
+
+  /* Respect users who ask for less motion: kill smooth scroll + animations. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  /* A calm, on-brand focus ring for keyboard users. */
+  :focus-visible {
+    outline: 2px solid theme("colors.washi");
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  /* Translucent "glass" surface so cards float on the ink rather than
+     smothering it. Used by project cards and the footer. */
+  .glass {
+    background: linear-gradient(
+      to bottom right,
+      rgba(244, 241, 234, 0.06),
+      rgba(244, 241, 234, 0.02)
+    );
+    border: 1px solid rgba(244, 241, 234, 0.1);
+    backdrop-filter: blur(14px) saturate(1.05);
+    -webkit-backdrop-filter: blur(14px) saturate(1.05);
+  }
+
+  /* Loading skeleton shimmer for the projects grid. */
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background: rgba(244, 241, 234, 0.05);
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(244, 241, 234, 0.08),
+      transparent
+    );
+    animation: shimmer 1.6s infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton::after {
+      animation: none;
+    }
+  }
+}

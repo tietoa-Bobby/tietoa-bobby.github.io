@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#0a0a0c" />
+  <!-- A single sumi ink ring - the mark of the suminagashi drop. -->
+  <circle cx="32" cy="32" r="17" fill="none" stroke="#f4f1ea" stroke-width="3.2" opacity="0.92" />
+  <circle cx="32" cy="32" r="9.5" fill="none" stroke="#274472" stroke-width="2.4" opacity="0.9" />
+  <circle cx="32" cy="32" r="3.2" fill="#c1432a" />
+</svg>
