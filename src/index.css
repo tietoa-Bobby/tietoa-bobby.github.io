@@ -1,83 +1,69 @@
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/figtree';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
+    --bg: #f5f5f2;
+    --fg: #15161a;
+    --ac: #2743e3;
+  }
+
+  * {
+    min-width: 0;
   }
 
   html {
-    /* Smooth in-page navigation to #projects, etc. */
-    scroll-behavior: smooth;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
+    @apply motion-safe:scroll-smooth;
   }
 
   body {
-    @apply bg-sumi-900 text-washi font-sans antialiased;
-    /* The ink layer is fixed behind everything; the body just scrolls over it. */
-    min-height: 100vh;
+    @apply overflow-x-clip bg-page font-body text-[17px] leading-[1.55] text-ink;
   }
 
-  /* Respect users who ask for less motion: kill smooth scroll + animations. */
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.001ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.001ms !important;
-    }
+  /* Captions are plain headings and paragraphs, so projects need no layout code. */
+  h1,
+  h2,
+  h3 {
+    @apply text-balance font-display font-medium leading-[1.05] tracking-[-.02em];
   }
 
-  /* A calm, on-brand focus ring for keyboard users. */
+  h2 {
+    font-size: clamp(32px, 4vw, 52px);
+  }
+
+  h3 {
+    font-size: clamp(27px, 2.7vw, 38px);
+  }
+
+  p {
+    @apply mt-[16px] max-w-[36em];
+  }
+
+  a {
+    @apply underline underline-offset-[5px];
+  }
+
   :focus-visible {
-    outline: 2px solid theme("colors.washi");
-    outline-offset: 3px;
-    border-radius: 4px;
+    outline: 3px solid var(--ac);
+    outline-offset: 4px;
+  }
+
+  /* Link targets take focus so the keyboard carries on from there. They aren't controls. */
+  [tabindex='-1']:focus-visible {
+    outline: none;
   }
 }
 
-@layer components {
-  /* Translucent "glass" surface so cards float on the ink rather than
-     smothering it. Used by project cards and the footer. */
-  .glass {
-    background: linear-gradient(
-      to bottom right,
-      rgba(244, 241, 234, 0.06),
-      rgba(244, 241, 234, 0.02)
-    );
-    border: 1px solid rgba(244, 241, 234, 0.1);
-    backdrop-filter: blur(14px) saturate(1.05);
-    -webkit-backdrop-filter: blur(14px) saturate(1.05);
-  }
-
-  /* Loading skeleton shimmer for the projects grid. */
-  .skeleton {
-    position: relative;
-    overflow: hidden;
-    background: rgba(244, 241, 234, 0.05);
-  }
-  .skeleton::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    transform: translateX(-100%);
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(244, 241, 234, 0.08),
-      transparent
-    );
-    animation: shimmer 1.6s infinite;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .skeleton::after {
-      animation: none;
-    }
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
